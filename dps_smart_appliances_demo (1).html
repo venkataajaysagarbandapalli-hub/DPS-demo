@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPS Smart Appliances — Demo Store</title>
+<style>
+:root{--navy:#092653;--blue:#123d78;--gold:#f6b900;--pale:#f2f6fc;--ink:#17243a;--muted:#64748b;--line:#dce5f0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+.top{background:var(--navy);color:white;padding:9px 4%;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+header{padding:16px 4%;display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:230px}.mark{font-weight:900;font-size:36px;letter-spacing:-3px;color:var(--blue);border-bottom:5px solid var(--gold);line-height:1}
+.brand small{display:block;font-size:12px;letter-spacing:1px;color:var(--muted);font-weight:bold;margin-top:5px}
+.search{display:flex;flex:1;min-width:230px}.search input{flex:1;padding:13px;border:1px solid #b8c7da;border-radius:10px 0 0 10px;font-size:15px}.search button{border:0;background:var(--navy);color:white;padding:0 20px;border-radius:0 10px 10px 0;cursor:pointer}
+.actions{display:flex;gap:9px}.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--navy);color:white;cursor:pointer;font-weight:bold}.btn.alt{background:#eaf0f8;color:var(--navy)}.btn.gold{background:var(--gold);color:#17243a}
+nav{background:var(--navy);color:white;padding:13px 4%;display:flex;gap:22px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px;cursor:pointer}
+.hero{margin:22px 4%;border-radius:18px;padding:35px 5%;background:linear-gradient(110deg,#edf3fb 0%,#fff 55%,#dbe7f5 100%);display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:230px;overflow:hidden}.hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 8px;color:var(--navy)}.hero p{font-size:18px;margin:0 0 18px}.heroArt{font-size:75px;letter-spacing:8px}
+.wrap{padding:0 4% 35px}.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:20px 0 28px}.cat{background:var(--pale);border:1px solid var(--line);border-radius:13px;padding:17px;text-align:center;cursor:pointer;font-weight:bold}.cat span{display:block;font-size:30px;margin-bottom:8px}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 14px}.sectionHead h2{margin:0;color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:15px}
+.card{border:1px solid var(--line);border-radius:14px;padding:15px;position:relative;background:white}.photo{height:135px;background:var(--pale);border-radius:10px;display:grid;place-items:center;font-size:65px}.tag{position:absolute;top:24px;right:23px;background:#dff7e7;color:#087a35;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold}.card h3{font-size:16px;margin:13px 0 6px}.muted{color:var(--muted);font-size:13px}.price{font-size:19px;font-weight:800;color:var(--navy);margin:9px 0}.old{text-decoration:line-through;color:#8b95a4;font-size:13px;margin-right:7px}.card .btn{width:100%}
+footer{background:#071d3d;color:#dce8fa;padding:25px 4%;margin-top:25px}.notice{background:#fff8dc;border:1px solid #f4d77b;border-radius:10px;padding:12px;margin:15px 0;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#06152dcc;z-index:10;align-items:center;justify-content:center;padding:15px}.panel{background:white;border-radius:16px;padding:22px;width:min(480px,100%);max-height:90vh;overflow:auto}.panel h2{margin-top:0;color:var(--navy)}.panel input,.panel select,.panel textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin:6px 0 12px}.row{display:flex;gap:10px}.row>*{flex:1}.close{float:right;background:#edf2f8;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+#cartItems .cartrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}.small{font-size:12px;color:var(--muted)}
+@media(max-width:650px){header{gap:12px}.brand{min-width:100%}.hero{padding:25px}.heroArt{font-size:42px}.actions{width:100%}.actions button{flex:1}nav{gap:13px}}
+</style>
+</head>
+<body>
+<div class="top"><span>🚚 Demo store · Delivery details shown after order confirmation</span><span>Best Prices · Great Offers · Welcome to DPS</span></div>
+<header>
+ <div class="brand"><div class="mark">DPS</div><div><strong>DPS SMART APPLIANCES</strong><small>SMART HOME. BETTER LIFE.</small></div></div>
+ <div class="search"><input id="search" placeholder="Search mixer grinder, geyser, oven..." oninput="renderProducts()"><button onclick="renderProducts()">⌕</button></div>
+ <div class="actions"><button class="btn alt" onclick="openModal('auth')">Login / Register</button><button class="btn" onclick="openModal('cart')">Cart (<span id="cartCount">0</span>)</button></div>
+</header>
+<nav><a onclick="filterCat('All')">Home</a><a onclick="filterCat('Mixer Grinders')">Mixer Grinders</a><a onclick="filterCat('Grinders')">Grinders</a><a onclick="filterCat('Geysers')">Geysers</a><a onclick="filterCat('Ovens')">Ovens</a><a onclick="filterCat('All')">Offers</a><a onclick="openModal('orders')">My Orders</a><a onclick="openModal('admin')">Admin Demo</a></nav>
+<section class="hero"><div><h1>Smart Home. Better Life.</h1><p>Home appliances and great deals for your shop.</p><button class="btn gold" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore Products →</button></div><div class="heroArt">🍲 🧊 ♨️</div></section>
+<main class="wrap">
+ <div class="notice"><b>Demo notice:</b> This is a sample website. Products, prices, discounts, login and orders are demonstration data stored only in this browser. No real payment or delivery is processed.</div>
+ <div class="sectionHead"><h2>Shop by Category</h2></div>
+ <div class="cats">
+  <div class="cat" onclick="filterCat('Mixer Grinders')"><span>🥣</span>Mixer Grinders</div><div class="cat" onclick="filterCat('Grinders')"><span>⚙️</span>Grinders</div><div class="cat" onclick="filterCat('Geysers')"><span>🚿</span>Geysers</div><div class="cat" onclick="filterCat('Ovens')"><span>♨️</span>Ovens</div>
+ </div>
+ <div class="sectionHead" id="products"><h2 id="productTitle">Popular Products</h2><button class="btn alt" onclick="filterCat('All')">View All</button></div>
+ <div class="grid" id="productGrid"></div>
+</main>
+<footer><b>DPS SMART APPLIANCES</b><p>Demo B2B appliance ordering website · Shop-owner registration concept</p><span class="small">Before launch: connect a secure backend, verified product catalogue/API, hosting, domain, and payment/delivery providers if required.</span></footer>
+
+<div class="modal" id="auth"><div class="panel"><button class="close" onclick="closeModal('auth')">✕</button><h2>Shop Owner Login / Register</h2><label>Shop / Owner Name</label><input id="custName" placeholder="Enter shop or owner name"><label>Mobile Number</label><input id="custPhone" placeholder="10-digit mobile number" maxlength="10"><label>Shop Address</label><textarea id="custAddress" placeholder="Enter shop address"></textarea><button class="btn" onclick="register()">Continue (Demo)</button><p class="small" id="authMsg">Demo only: no OTP or real account is created.</p></div></div>
+<div class="modal" id="cart"><div class="panel"><button class="close" onclick="closeModal('cart')">✕</button><h2>Your Cart</h2><div id="cartItems"></div><div class="sectionHead"><b>Total: <span id="cartTotal">₹0</span></b></div><button class="btn" onclick="placeOrder()">Place Demo Order</button><p class="small">No payment is collected in this demo.</p></div></div>
+<div class="modal" id="orders"><div class="panel"><button class="close" onclick="closeModal('orders')">✕</button><h2>Order History</h2><div id="orderList">No demo orders yet.</div></div></div>
+<div class="modal" id="admin"><div class="panel"><button class="close" onclick="closeModal('admin')">✕</button><h2>Admin – Add Product (Demo)</h2><label>Product Name</label><input id="pName" placeholder="e.g. Butterfly Mixer Grinder"><div class="row"><div><label>Category</label><select id="pCat"><option>Mixer Grinders</option><option>Grinders</option><option>Geysers</option><option>Ovens</option></select></div><div><label>Price (₹)</label><input id="pPrice" type="number" min="1" placeholder="4000"></div></div><div class="row"><div><label>Discount (%)</label><input id="pDiscount" type="number" min="0" max="90" value="0"></div><div><label>Stock</label><input id="pStock" type="number" min="0" value="10"></div></div><button class="btn" onclick="addProduct()">Save Demo Product</button><p class="small">This demo admin screen has no password protection. Do not use it for real business data.</p></div></div>
+<script>
+let products=[
+{id:1,name:'Butterfly Mixer Grinder',cat:'Mixer Grinders',price:4000,discount:10,stock:12,icon:'🥣'},
+{id:2,name:'Prestige Mixer Grinder',cat:'Mixer Grinders',price:3500,discount:8,stock:8,icon:'🥣'},
+{id:3,name:'Table Top Wet Grinder',cat:'Grinders',price:6200,discount:5,stock:5,icon:'⚙️'},
+{id:4,name:'Havells Water Geyser',cat:'Geysers',price:8000,discount:12,stock:7,icon:'🚿'},
+{id:5,name:'Electric OTG Oven',cat:'Ovens',price:5500,discount:10,stock:9,icon:'♨️'}
+];
+let cart=[],orders=[],activeCat='All',customer=null;
+const rupee=n=>'₹'+Number(n).toLocaleString('en-IN');
+function renderProducts(){let q=(document.getElementById('search').value||'').toLowerCase();let list=products.filter(p=>(activeCat==='All'||p.cat===activeCat)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));document.getElementById('productTitle').textContent=activeCat==='All'?'Popular Products':activeCat;document.getElementById('productGrid').innerHTML=list.map(p=>{let final=Math.round(p.price*(1-p.discount/100));return `<article class="card"><span class="tag">${p.discount}% OFF</span><div class="photo">${p.icon}</div><h3>${p.name}</h3><div class="muted">${p.cat} · Stock: ${p.stock}</div><div class="price"><span class="old">${rupee(p.price)}</span>${rupee(final)}</div><button class="btn" onclick="addCart(${p.id})">Add to Cart</button></article>`}).join('')||'<p>No matching products. Try another search.</p>'}
+function filterCat(c){activeCat=c;renderProducts();document.getElementById('products').scrollIntoView({behavior:'smooth'})}
+function openModal(id){if(id==='cart')renderCart();if(id==='orders')renderOrders();document.getElementById(id).style.display='flex'}function closeModal(id){document.getElementById(id).style.display='none'}
+function addCart(id){let p=products.find(x=>x.id===id);let line=cart.find(x=>x.id===id);if(line)line.qty++;else cart.push({id,qty:1});renderCart();document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0)}
+function renderCart(){let box=document.getElementById('cartItems');if(!cart.length){box.innerHTML='<p>Your cart is empty.</p>';document.getElementById('cartTotal').textContent='₹0';return}let total=0;box.innerHTML=cart.map(x=>{let p=products.find(y=>y.id===x.id),price=Math.round(p.price*(1-p.discount/100));total+=price*x.qty;return `<div class="cartrow"><span>${p.name}<br><small>Qty: ${x.qty} × ${rupee(price)}</small></span><b>${rupee(price*x.qty)}</b></div>`}).join('');document.getElementById('cartTotal').textContent=rupee(total)}
+function register(){let name=document.getElementById('custName').value.trim(),phone=document.getElementById('custPhone').value.trim(),address=document.getElementById('custAddress').value.trim();if(!name||!/^\d{10}$/.test(phone)||!address){document.getElementById('authMsg').textContent='Please enter name, a valid 10-digit mobile number and address.';return}customer={name,phone,address};document.getElementById('authMsg').textContent='Demo profile saved in this page session. Welcome, '+name+'!'}
+function placeOrder(){if(!cart.length){alert('Your cart is empty.');return}if(!customer){alert('Please complete the demo registration first.');closeModal('cart');openModal('auth');return}let total=cart.reduce((s,x)=>{let p=products.find(y=>y.id===x.id);return s+Math.round(p.price*(1-p.discount/100))*x.qty},0);orders.unshift({id:'DPS-'+Date.now().toString().slice(-6),total,status:'Demo order received',items:cart.map(x=>({...x}))});cart=[];document.getElementById('cartCount').textContent='0';closeModal('cart');alert('Demo order placed. No payment or dispatch has occurred.');}
+function renderOrders(){let el=document.getElementById('orderList');el.innerHTML=orders.length?orders.map(o=>`<div class="cartrow"><span><b>${o.id}</b><br><small>${o.status}</small></span><b>${rupee(o.total)}</b></div>`).join(''):'No demo orders yet.'}
+function addProduct(){let name=document.getElementById('pName').value.trim(),cat=document.getElementById('pCat').value,price=Number(document.getElementById('pPrice').value),discount=Number(document.getElementById('pDiscount').value),stock=Number(document.getElementById('pStock').value);if(!name||price<=0||discount<0||discount>90||stock<0){alert('Enter valid product details.');return}let icons={'Mixer Grinders':'🥣','Grinders':'⚙️','Geysers':'🚿','Ovens':'♨️'};products.push({id:Math.max(...products.map(p=>p.id))+1,name,cat,price,discount,stock,icon:icons[cat]});renderProducts();closeModal('admin');alert('Product added to this demo page.');}
+renderProducts();
+</script>
+</body></html>
